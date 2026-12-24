@@ -110,9 +110,7 @@ Sources are listed on `/how-it-works#sources`, all checked 24 December 2026. The
 
 - Unit tests (`pnpm test:unit`, node:test via tsx): **26 passing**. They cover booking rules, free slots, DST, the reminder ladder and rung skipping, early and late cancellation, refill refunds, no-shows, rescheduling, waitlist order, holds, expiry, decline, too-late release, the no-treatment-in-messages check, the fold replay, the .ics format and line folding, sample determinism and fictional contact data, dashboard reconciliation with the log, and Stripe webhook signatures.
 - Playwright (`pnpm test:e2e`, desktop and Pixel 7): **26 passing locally and 26 against the live site**. Each public page loads, fits at mobile width, has 44px tap targets and passes axe-core (WCAG 2.2 AA plus structural rules). The flows tested are: a booking with rules shown before payment, the policy tick and the confirmation landing in the outbox without the treatment; a late cancellation, then an offer, then acceptance, then a refund; a hold running out and moving to the next person, then a reset; the next-event clock firing reminders; the dashboard updating after a no-show; and API input checks.
-- Lighthouse (mobile, live site): see below.
-
-LIGHTHOUSE_PLACEHOLDER
+- Lighthouse (mobile, live site, 24 December 2026): **100 / 100 / 100 / 100** on all six public pages (`/`, `/book`, `/demo`, `/dashboard`, `/policy`, `/how-it-works`). On the first run `/book` and `/demo` scored 99 for performance (total blocking time of 60 ms and 100 ms while the sample history loads), then 100 on a re-run.
 
 ---
 
