@@ -1,0 +1,77 @@
+import { grommet } from "grommet/themes"
+import { deepMerge } from "grommet/utils"
+
+/** Holdfast's palette: kelp and tide greens on a pale sea-foam ground, with coral for money kept and amber for holds. */
+export const C = {
+  ink: "#14281f",
+  ink2: "#43544b",
+  kelp: "#24573f",
+  kelpDeep: "#173d2c",
+  tide: "#2b6874",
+  foam: "#f2f6f1",
+  card: "#ffffff",
+  sand: "#f4ecdc",
+  line: "#c6d3c9",
+  coral: "#b0432a",
+  coralBg: "#fbe8e2",
+  amber: "#875800",
+  amberBg: "#fbf0d6",
+  okBg: "#e2efe6",
+  focus: "#9a3412",
+}
+
+export const theme = deepMerge(grommet, {
+  global: {
+    font: { family: "var(--font-body), system-ui, sans-serif", size: "17px", height: "26px" },
+    colors: {
+      brand: C.kelp,
+      focus: C.focus,
+      text: { light: C.ink, dark: "#ffffff" },
+      "text-weak": { light: C.ink2, dark: "#dfe9e2" },
+      "text-strong": { light: C.ink, dark: "#ffffff" },
+      background: { light: C.foam, dark: C.kelpDeep },
+      "background-front": { light: C.card, dark: C.kelp },
+      "background-contrast": { light: "#e8efe9", dark: "#24573f" },
+      border: { light: C.line, dark: "#4f7d66" },
+      control: { light: C.kelp, dark: "#ffffff" },
+      placeholder: "#5b6b63",
+      "status-ok": C.kelp,
+      "status-warning": C.amber,
+      "status-critical": C.coral,
+      "status-unknown": "#5b6b63",
+      kelp: C.kelp, tide: C.tide, sand: C.sand, coral: C.coral, amber: C.amber, foam: C.foam,
+      "coral-bg": C.coralBg, "amber-bg": C.amberBg, "ok-bg": C.okBg,
+    },
+    focus: { border: { color: "focus" }, outline: { color: "focus", size: "3px", offset: "2px" }, shadow: { color: "focus", size: "2px" } },
+    control: { border: { radius: "10px", color: "border" } },
+    input: { padding: { horizontal: "12px", vertical: "10px" }, font: { weight: 400 } },
+    breakpoints: { small: { value: 640 } },
+  },
+  heading: {
+    font: { family: "var(--font-head), Georgia, serif" },
+    weight: 500,
+    extend: "letter-spacing: -0.01em;",
+    level: {
+      1: { medium: { size: "44px", height: "50px", maxWidth: "none" }, small: { size: "34px", height: "40px", maxWidth: "none" } },
+      2: { medium: { size: "30px", height: "36px", maxWidth: "none" }, small: { size: "26px", height: "32px", maxWidth: "none" } },
+      3: { medium: { size: "22px", height: "28px", maxWidth: "none" }, small: { size: "20px", height: "26px", maxWidth: "none" } },
+      4: { medium: { size: "18px", height: "24px", maxWidth: "none" } },
+    },
+  },
+  paragraph: { medium: { maxWidth: "68ch" }, large: { maxWidth: "60ch" } },
+  button: {
+    border: { radius: "10px", width: "2px", color: C.kelp },
+    padding: { vertical: "8px", horizontal: "18px" },
+    primary: { color: C.kelp },
+    extend: "font-weight: 600; min-height: 44px;",
+  },
+  anchor: { color: { light: C.kelp, dark: "#ffffff" }, textDecoration: "underline", fontWeight: 600, hover: { textDecoration: "underline" } },
+  checkBox: { size: "24px", color: { light: C.kelp }, border: { color: { light: "#5b6b63" } }, check: { radius: "6px" }, hover: { border: { color: { light: C.kelp } } } },
+  radioButton: { size: "24px", color: { light: C.kelp }, border: { color: { light: "#5b6b63" } }, check: { color: { light: C.kelp } } },
+  formField: { label: { margin: { horizontal: "none", bottom: "xsmall" }, weight: 600 }, border: { side: "all", color: "border" }, round: "10px", margin: { bottom: "medium" } },
+  tab: { color: "text-weak", active: { color: "text-strong" }, border: { side: "bottom", size: "medium", color: { light: "transparent" }, active: { color: { light: C.kelp } }, hover: { color: { light: C.line } } }, pad: { vertical: "10px", horizontal: "4px" }, margin: { horizontal: "small" }, extend: "font-weight: 600; min-height: 44px;" },
+  meter: { color: C.kelp },
+  tip: { content: { background: C.ink, elevation: "none", round: "6px", pad: { vertical: "xsmall", horizontal: "small" } } },
+  notification: { toast: { container: { width: "medium" } } },
+  card: { container: { background: "background-front", elevation: "none", round: "14px", extend: `border: 1px solid ${C.line};` } },
+})

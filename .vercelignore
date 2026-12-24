@@ -1,0 +1,8 @@
+screenshots
+upwork
+tests
+test-results
+playwright-report
+playwright.config.ts
+scripts
+.env*
